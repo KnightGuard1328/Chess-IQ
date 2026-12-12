@@ -7,71 +7,87 @@
 <title>Chess IQ</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#161512;color:#eee;font-family:Arial,sans-serif}
-header{height:62px;background:#24221e;border-bottom:1px solid #393630;display:flex;align-items:center;justify-content:space-between;padding:0 20px}
-.logo{font-size:23px;font-weight:bold;color:#81c784}
-nav a{color:#ccc;text-decoration:none;margin-left:18px;font-size:14px}
+body{margin:0;background:#171a18;color:#eee;font-family:Arial,sans-serif}
+header{height:62px;background:#202522;border-bottom:1px solid #343d36;display:flex;align-items:center;justify-content:space-between;padding:0 20px}
+.logo{font-size:22px;font-weight:bold;color:#81c995}
+nav a{color:#ccc;text-decoration:none;margin-left:17px;font-size:13px}
 main{max-width:1200px;margin:auto;padding:22px 16px}
 h1{font-size:25px;margin:0 0 7px}
-h2{font-size:18px;margin:0 0 14px}
+h2{font-size:18px;margin:0 0 13px}
 p{color:#aaa}
-.panel{background:#24221e;border:1px solid #393630;border-radius:12px;padding:18px;margin-bottom:18px}
-textarea{width:100%;height:125px;background:#171613;color:white;border:1px solid #555;border-radius:7px;padding:12px;margin-top:12px}
-input{margin:12px 0;color:#ddd;max-width:100%}
-button{background:#81c784;color:#152016;border:0;border-radius:7px;padding:11px 15px;font-weight:bold;cursor:pointer}
+.panel{background:#222824;border:1px solid #39443c;border-radius:12px;padding:17px;margin-bottom:17px}
+textarea{width:100%;height:120px;background:#151a17;color:white;border:1px solid #4b584e;border-radius:7px;padding:12px;margin:10px 0}
+input{margin:10px 0;color:#ddd;max-width:100%}
+button{background:#81c995;color:#142219;border:0;border-radius:7px;padding:11px 15px;font-weight:bold;cursor:pointer}
 button:disabled{opacity:.4}
-#message{color:#81c784;font-size:14px}
+#message{color:#8bd49e;font-size:13px}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
-.stat{background:#24221e;border:1px solid #393630;border-radius:10px;padding:15px}
+.stat{background:#222824;border:1px solid #39443c;border-radius:10px;padding:14px}
 .stat span{color:#aaa;font-size:12px}
-.stat strong{display:block;color:#81c784;font-size:23px;margin-top:8px}
+.stat strong{display:block;color:#81c995;font-size:22px;margin-top:8px}
 #results{display:none}
-.review-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.review-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:15px}
 .review-head p{margin:5px 0}
-.review-layout{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(300px,.85fr);gap:16px}
-.board-area{display:flex;gap:10px;align-items:stretch}
-.evalbar{width:22px;min-width:22px;background:#eee;border-radius:5px;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;position:relative}
-.eval-black{position:absolute;top:0;left:0;right:0;background:#333;height:50%;transition:height .3s}
-.eval-white{position:absolute;bottom:0;left:0;right:0;background:#eee;height:50%;transition:height .3s}
-#evalText{position:absolute;top:6px;left:0;right:0;text-align:center;color:#111;font-size:10px;font-weight:bold;z-index:2;writing-mode:vertical-rl;transform:rotate(180deg)}
-#chessboard{width:100%;max-width:560px;display:grid;grid-template-columns:repeat(8,1fr);border:3px solid #393630;overflow:hidden}
-.square{aspect-ratio:1;display:flex;align-items:center;justify-content:center;position:relative;font-size:clamp(23px,6vw,58px);line-height:1}
+.review-layout{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(290px,.85fr);gap:17px}
+.board-info{display:flex;justify-content:space-between;color:#bbb;font-size:13px;margin:0 0 8px}
+.board-area{display:flex;gap:9px;align-items:stretch}
+.evalbar{width:24px;min-width:24px;background:#eee;border-radius:4px;overflow:hidden;position:relative}
+#evalBlack{position:absolute;top:0;left:0;right:0;background:#303330;height:50%;transition:height .3s}
+#evalWhite{position:absolute;bottom:0;left:0;right:0;background:#eee;height:50%;transition:height .3s}
+#evalText{position:absolute;top:7px;left:0;right:0;text-align:center;color:#111;font-size:10px;font-weight:bold;z-index:2;writing-mode:vertical-rl;transform:rotate(180deg)}
+#chessboard{width:100%;max-width:600px;display:grid;grid-template-columns:repeat(8,1fr);border:2px solid #414c43;overflow:hidden;touch-action:manipulation}
+.square{aspect-ratio:1;position:relative;display:flex;align-items:center;justify-content:center;cursor:pointer;overflow:hidden}
 .light{background:#eeeed2}
-.dark{background:#769656}
-.square.best-from,.square.best-to{background:#baca44}
-.coordinates{position:absolute;bottom:2px;left:3px;font-size:10px;color:#333}
-.board-info{display:flex;justify-content:space-between;color:#aaa;font-size:12px;margin:9px 0}
-.board-controls{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}
-.board-controls button{flex:1}
+.dark{background:#829b96}
+.square.last-from,.square.last-to{background:#72c58b}
+.square.selected{background:#baca44}
+.square img{width:91%;height:91%;object-fit:contain;z-index:1;pointer-events:none;filter:drop-shadow(0 1px 1px #3338)}
+.coord{position:absolute;font-size:clamp(9px,1.5vw,14px);font-weight:bold;z-index:3;pointer-events:none}
+.coord.rank{top:2px;left:4px}
+.coord.file{bottom:2px;right:4px}
+.light .coord{color:#829b96}
+.dark .coord{color:#e6edda}
+.last-from .coord,.last-to .coord{color:#28784a}
+.legal-dot{position:absolute;width:25%;height:25%;border-radius:50%;background:#267b4b99;z-index:2;pointer-events:none}
+.legal-capture{position:absolute;inset:4%;border:5px solid #267b4b99;border-radius:50%;z-index:2;pointer-events:none}
+.board-controls{display:flex;gap:7px;margin-top:12px}
+.board-controls button{flex:1;padding:10px 5px}
+.board-hint{font-size:12px;color:#9eaaa0;margin:9px 0}
 .moves-panel{min-width:0}
-.move-list{background:#191815;border:1px solid #393630;border-radius:8px;max-height:480px;overflow:auto;padding:8px}
-.move-line{display:grid;grid-template-columns:35px 1fr 1fr;align-items:center;gap:5px;margin-bottom:4px}
-.move-number{color:#888;font-size:12px;text-align:center}
-.move-cell{padding:8px 5px;border-radius:5px;cursor:pointer;font-size:14px}
-.move-cell:hover,.move-cell.active{background:#4a493f}
+.move-list{background:#171c19;border:1px solid #39443c;border-radius:8px;max-height:480px;overflow:auto;padding:8px}
+.move-line{display:grid;grid-template-columns:34px 1fr 1fr;align-items:center;gap:4px;margin-bottom:3px}
+.move-number{color:#89948c;font-size:12px;text-align:center}
+.move-cell{padding:9px 5px;border-radius:5px;cursor:pointer;font-size:14px;min-width:0}
+.move-cell:hover,.move-cell.active{background:#4a594d}
+.move-cell small{display:block;font-size:10px;color:#aaa;margin-top:3px}
 .good{color:#9bdc91}
 .warning{color:#f4cc70}
 .bad{color:#ff7777}
-.move-cell small{display:block;font-size:10px;color:#aaa;margin-top:3px}
-.details{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:12px}
-.detail{background:#191815;padding:12px;border-radius:7px}
+.details{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:13px}
+.detail{background:#171c19;padding:12px;border-radius:7px}
 .detail span{display:block;color:#999;font-size:11px;margin-bottom:7px}
 .detail strong{font-size:15px}
-.coach-tip{padding:12px;background:#191815;border-radius:7px;margin:8px 0;font-size:14px;line-height:1.5}
-#coachTips{margin-top:10px}
+.coach-card{display:flex;gap:13px;align-items:flex-start;background:#202a23;border:1px solid #405644;border-radius:10px;padding:14px;margin-top:17px}
+.coach-avatar{width:76px;min-width:76px;height:86px}
+.speech{background:#303d33;border-radius:10px;padding:12px;position:relative;line-height:1.5;font-size:14px;flex:1}
+.speech:before{content:"";position:absolute;left:-8px;top:20px;border-width:8px 8px 8px 0;border-style:solid;border-color:transparent #303d33 transparent transparent}
+.coach-name{font-weight:bold;color:#91d6a3;margin-bottom:5px}
+#coachText{color:#e4e9e4}
+.coach-tip{padding:11px;background:#171c19;border-radius:7px;margin:8px 0;font-size:13px;line-height:1.5}
 footer{text-align:center;color:#777;padding:25px;font-size:12px}
-@media(max-width:750px){
+@media(max-width:760px){
  header{padding:0 12px}
  .logo{font-size:19px}
  nav a{font-size:12px;margin-left:9px}
- main{padding:16px 10px}
+ main{padding:15px 10px}
  .stats{gap:6px}
  .stat{padding:10px}
  .stat strong{font-size:18px}
  .review-layout{grid-template-columns:1fr}
- .moves-panel{margin-top:8px}
+ .moves-panel{margin-top:5px}
  .move-list{max-height:300px}
  .panel{padding:13px}
+ .coach-avatar{width:62px;min-width:62px;height:75px}
 }
 </style>
 </head>
@@ -84,7 +100,7 @@ footer{text-align:center;color:#777;padding:25px;font-size:12px}
 <main>
 <section>
 <h1>Chess IQ Game Review</h1>
-<p>Analyze your games and find ways to improve.</p>
+<p>Analyze your games and learn from every move.</p>
 </section>
 
 <section class="stats">
@@ -97,7 +113,7 @@ footer{text-align:center;color:#777;padding:25px;font-size:12px}
 <h2>Analyze a game</h2>
 <p>Upload a PGN file or paste your game below.</p>
 <input type="file" id="pgnFile" accept=".pgn,.txt">
-<textarea id="pgnText" placeholder="Paste your PGN here..."></textarea>
+<textarea id="pgnText" placeholder="Paste your chess game PGN here..."></textarea>
 <button id="analyzeBtn" onclick="analyzeGame()">Analyze Game</button>
 <p id="message">Engine: Stockfish 19</p>
 </section>
@@ -117,14 +133,18 @@ footer{text-align:center;color:#777;padding:25px;font-size:12px}
 <span id="positionInfo">Starting position</span>
 <span id="evaluation">0.00</span>
 </div>
+
 <div class="board-area">
 <div class="evalbar">
-<div class="eval-black" id="evalBlack"></div>
-<div class="eval-white" id="evalWhite"></div>
+<div id="evalBlack"></div>
+<div id="evalWhite"></div>
 <div id="evalText">0.0</div>
 </div>
 <div id="chessboard"></div>
 </div>
+
+<div class="board-hint">Tap a piece to see its legal destinations. Green squares show the move being reviewed.</div>
+
 <div class="board-controls">
 <button onclick="firstMove()">|◀</button>
 <button onclick="previousMove()">◀ Back</button>
@@ -133,10 +153,27 @@ footer{text-align:center;color:#777;padding:25px;font-size:12px}
 </div>
 
 <div class="details">
-<div class="detail"><span>YOUR MOVE</span><strong id="playedMove">--</strong></div>
+<div class="detail"><span>PLAYED MOVE</span><strong id="playedMove">--</strong></div>
 <div class="detail"><span>MOVE RATING</span><strong id="moveRating">--</strong></div>
 <div class="detail"><span>BEST MOVE</span><strong id="bestMove">--</strong></div>
 <div class="detail"><span>POSITION EVALUATION</span><strong id="evalDetail">--</strong></div>
+</div>
+
+<div class="coach-card" id="coach">
+<svg class="coach-avatar" viewBox="0 0 100 110" xmlns="http://www.w3.org/2000/svg">
+<path d="M16 105 Q17 72 50 70 Q83 72 84 105" fill="#557b62" stroke="#17251b" stroke-width="3"/>
+<path d="M27 42 Q24 9 50 8 Q77 9 73 43 L69 66 Q50 82 31 66Z" fill="#e6b98f" stroke="#362a23" stroke-width="3"/>
+<path d="M26 38 Q20 5 51 5 Q80 8 74 39 Q64 22 47 23 Q37 34 26 38" fill="#46372d"/>
+<circle cx="40" cy="43" r="3.5" fill="#29231f"/>
+<circle cx="61" cy="43" r="3.5" fill="#29231f"/>
+<path d="M43 57 Q51 63 59 57" fill="none" stroke="#704536" stroke-width="3" stroke-linecap="round"/>
+<path d="M30 82 L50 96 L70 82" fill="#e8eee8" stroke="#17251b" stroke-width="2"/>
+<path d="M45 83 L50 92 L55 83" fill="#81c995"/>
+</svg>
+<div class="speech">
+<div class="coach-name">Coach Alex</div>
+<div id="coachText">Hey! I'm your chess coach. I'll explain the moves as you review your game. Let's get better.</div>
+</div>
 </div>
 </div>
 
@@ -146,13 +183,8 @@ footer{text-align:center;color:#777;padding:25px;font-size:12px}
 </div>
 </div>
 </section>
-
-<section class="panel" id="coach">
-<h2>Chess Coach</h2>
-<p>Review the moves that need the most attention.</p>
-<div id="coachTips">Analyze a game to receive improvement tips.</div>
-</section>
 </main>
+
 <footer>Chess IQ · Powered by Stockfish 19</footer>
 
 <script type="module">
@@ -164,8 +196,13 @@ let currentSearch=null;
 let analyzedRows=[];
 let selectedMove=0;
 let gameCount=0;
+let displayFen=null;
+let selectedSquare=null;
+let legalTargets=[];
 
 const $=id=>document.getElementById(id);
+const pieceNames={wK:"White king",wQ:"White queen",wR:"White rook",wB:"White bishop",wN:"White knight",wP:"White pawn",bK:"Black king",bQ:"Black queen",bR:"Black rook",bB:"Black bishop",bN:"Black knight",bP:"Black pawn"};
+
 function setMessage(message){$("message").textContent=message;}
 
 function startEngine(){
@@ -187,7 +224,7 @@ function startEngine(){
      }
     }
    };
-   engine.onerror=()=>reject(new Error("Stockfish failed to load. Check both engine files."));
+   engine.onerror=()=>reject(new Error("Stockfish failed to load. Check that both engine files are in the repository root."));
    engine.postMessage("uci");
   }catch(error){reject(error);}
  });
@@ -273,10 +310,13 @@ window.analyzeGame=async function(){
     number:Math.floor(i/2)+1,
     color:move.color==="w"?"White":"Black",
     san:move.san,
+    from:move.from,
+    to:move.to,
     rating,
     bestMove,
     bestUci:best,
     fenBefore:before,
+    fenAfter:after,
     eval:formatEval(afterWhite),
     loss
    });
@@ -296,51 +336,115 @@ window.analyzeGame=async function(){
  }
 };
 
-function renderBoard(fen,bestUci=""){
- const board=fen.split(" ")[0].split("/");
- const pieces={K:"♔",Q:"♕",R:"♖",B:"♗",N:"♘",P:"♙",k:"♚",q:"♛",r:"♜",b:"♝",n:"♞",p:"♟"};
- const bestFrom=bestUci.slice(0,2),bestTo=bestUci.slice(2,4);
+function pieceImage(piece){
+ if(!piece)return "";
+ const color=piece.color==="w"?"w":"b";
+ const name=piece.type.toUpperCase();
+ return "https://lichess1.org/assets/piece/cburnett/"+color+name+".svg";
+}
+
+function renderBoard(fen,lastMove=null){
+ const position=new Chess(fen);
+ const board=position.board();
+ const boardElement=$("chessboard");
  const squares=[];
 
- board.forEach((rank,r)=>{
-  let files=[];
-  for(const char of rank){
-   if(/[1-8]/.test(char)){for(let i=0;i<Number(char);i++)files.push(".");}
-   else files.push(char);
-  }
-  files.forEach((piece,c)=>{
-   const square=String.fromCharCode(97+c)+(8-r);
+ for(let r=0;r<8;r++){
+  for(let c=0;c<8;c++){
+   const squareName="abcdefgh"[c]+(8-r);
+   const piece=board[r][c];
    const div=document.createElement("div");
    div.className="square "+((r+c)%2===0?"light":"dark");
-   if(square===bestFrom)div.classList.add("best-from");
-   if(square===bestTo)div.classList.add("best-to");
-   div.textContent=pieces[piece]||"";
+   div.dataset.square=squareName;
+
+   if(lastMove&&squareName===lastMove.from)div.classList.add("last-from");
+   if(lastMove&&squareName===lastMove.to)div.classList.add("last-to");
+   if(selectedSquare===squareName)div.classList.add("selected");
+
+   if(piece){
+    const img=document.createElement("img");
+    img.src=pieceImage(piece);
+    img.alt=pieceNames[piece.color+piece.type.toUpperCase()]||"Chess piece";
+    img.draggable=false;
+    img.onerror=()=>{img.style.display="none";div.textContent=piece.color==="w"?"♙":"♟";};
+    div.appendChild(img);
+   }
+
+   if(legalTargets.includes(squareName)){
+    const marker=document.createElement("span");
+    marker.className=piece?"legal-capture":"legal-dot";
+    div.appendChild(marker);
+   }
+
    if(c===0){
-    const label=document.createElement("span");
-    label.className="coordinates";label.textContent=8-r;div.appendChild(label);
+    const rank=document.createElement("span");
+    rank.className="coord rank";
+    rank.textContent=8-r;
+    div.appendChild(rank);
    }
    if(r===7){
-    const label=document.createElement("span");
-    label.className="coordinates";label.textContent=String.fromCharCode(97+c);div.appendChild(label);
+    const file=document.createElement("span");
+    file.className="coord file";
+    file.textContent="abcdefgh"[c];
+    div.appendChild(file);
    }
+
+   div.addEventListener("click",()=>handleSquareClick(squareName));
    squares.push(div);
-  });
- });
- $("chessboard").replaceChildren(...squares);
+  }
+ }
+ boardElement.replaceChildren(...squares);
+}
+
+function handleSquareClick(square){
+ if(!displayFen)return;
+ const game=new Chess(displayFen);
+ const piece=game.get(square);
+
+ if(selectedSquare&&legalTargets.includes(square)){
+  const move=game.moves({square:selectedSquare,verbose:true}).find(m=>m.to===square);
+  if(move){
+   $("coachText").textContent="That's a legal move: "+move.san+". You're exploring a possible move from this position. Use the review controls to return to the game.";
+  }
+  selectedSquare=null;
+  legalTargets=[];
+  renderBoard(displayFen,currentLastMove());
+  return;
+ }
+
+ if(piece&&piece.color===game.turn()){
+  selectedSquare=square;
+  legalTargets=game.moves({square,verbose:true}).map(m=>m.to);
+  $("coachText").textContent="You selected the "+pieceNames[piece.color+piece.type.toUpperCase()]+" on "+square+". The green dots show its legal destinations.";
+ }else{
+  selectedSquare=null;
+  legalTargets=[];
+ }
+ renderBoard(displayFen,currentLastMove());
+}
+
+function currentLastMove(){
+ if(!analyzedRows.length)return null;
+ const move=analyzedRows[selectedMove];
+ return {from:move.from,to:move.to};
 }
 
 function showMove(index){
  if(!analyzedRows.length)return;
  selectedMove=Math.max(0,Math.min(index,analyzedRows.length-1));
  const move=analyzedRows[selectedMove];
- renderBoard(move.fenBefore,move.bestUci);
+
+ displayFen=move.fenAfter;
+ selectedSquare=null;
+ legalTargets=[];
+ renderBoard(displayFen,{from:move.from,to:move.to});
 
  $("playedMove").textContent=move.color+" · "+move.san;
  $("bestMove").textContent=move.bestMove;
  $("moveRating").textContent=move.rating;
  $("evaluation").textContent=move.eval;
  $("evalDetail").textContent=move.eval;
- $("positionInfo").textContent="Move "+move.number+" · "+move.color+" to move";
+ $("positionInfo").textContent="After move "+move.number+" · "+move.color;
  $("currentStatus").textContent=move.rating;
 
  const score=parseFloat(move.eval);
@@ -352,7 +456,26 @@ function showMove(index){
  document.querySelectorAll(".move-cell").forEach(cell=>{
   cell.classList.toggle("active",Number(cell.dataset.index)===selectedMove);
  });
+
+ updateCoach(move);
 }
+
+function updateCoach(move){
+ let message="";
+ if(move.rating==="Blunder"){
+  message="Careful! "+move.san+" was a blunder. Stockfish preferred "+move.bestMove+". Look for threats from your opponent before making a move.";
+ }else if(move.rating==="Mistake"){
+  message="This move was a mistake. "+move.bestMove+" was a stronger choice. Try to spot what that move protects or attacks.";
+ }else if(move.rating==="Inaccuracy"){
+  message="Not your strongest move. Stockfish liked "+move.bestMove+" better. Look for a move that improves your position without giving anything away.";
+ }else if(move.rating==="Good"){
+  message="Good move! You kept most of your position's value. Keep checking your opponent's threats.";
+ }else{
+  message="Excellent! You found Stockfish's top move here. Keep looking for moves that improve your pieces and control the board.";
+ }
+ $("coachText").textContent=message;
+}
+
 window.previousMove=()=>showMove(selectedMove-1);
 window.nextMove=()=>showMove(selectedMove+1);
 window.firstMove=()=>showMove(0);
@@ -362,14 +485,15 @@ function displayResults(rows,mistakes,totalLoss){
  $("results").style.display="block";
  $("summary").textContent=rows.length+" half-moves analyzed · "+mistakes+" moves need review.";
  $("moveRows").innerHTML="";
- $("coachTips").innerHTML="";
 
  rows.forEach((move,index)=>{
   if(move.color==="White"){
    const line=document.createElement("div");
    line.className="move-line";
+
    const number=document.createElement("span");
-   number.className="move-number";number.textContent=move.number+".";
+   number.className="move-number";
+   number.textContent=move.number+".";
    line.appendChild(number);
 
    const whiteCell=document.createElement("div");
@@ -377,10 +501,10 @@ function displayResults(rows,mistakes,totalLoss){
    whiteCell.textContent=move.san;
    whiteCell.dataset.index=index;
    whiteCell.addEventListener("click",()=>showMove(index));
-   const rating=document.createElement("small");
-   rating.textContent=move.rating;
-   rating.className=ratingClass(move.rating);
-   whiteCell.appendChild(rating);
+   const whiteRating=document.createElement("small");
+   whiteRating.textContent=move.rating;
+   whiteRating.className=ratingClass(move.rating);
+   whiteCell.appendChild(whiteRating);
    line.appendChild(whiteCell);
 
    const blackMove=rows[index+1];
@@ -400,14 +524,6 @@ function displayResults(rows,mistakes,totalLoss){
   }
  });
 
- const badMoves=rows.filter(m=>["Blunder","Mistake","Inaccuracy"].includes(m.rating));
- if(!badMoves.length){
-  addTip("Great job! No major mistakes were detected in this review.");
- }else{
-  badMoves.forEach(move=>{
-   addTip("Move "+move.number+" ("+move.color+"): You played "+move.san+". Stockfish preferred "+move.bestMove+". Review this position and look for what changed.");
-  });
- }
  showMove(0);
 }
 
@@ -415,12 +531,6 @@ function ratingClass(rating){
  if(rating==="Blunder"||rating==="Mistake")return "bad";
  if(rating==="Inaccuracy")return "warning";
  return "good";
-}
-function addTip(message){
- const div=document.createElement("div");
- div.className="coach-tip";
- div.textContent=message;
- $("coachTips").appendChild(div);
 }
 </script>
 </body>

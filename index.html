@@ -1,0 +1,242 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chess IQ</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: #101713;
+  color: #f1f5f2;
+  font-family: Arial, sans-serif;
+}
+
+header {
+  padding: 22px;
+  border-bottom: 1px solid #29372e;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-size: 25px;
+  font-weight: bold;
+  color: #70df91;
+}
+
+nav a {
+  color: #b7c5bb;
+  text-decoration: none;
+  margin-left: 18px;
+  font-size: 14px;
+}
+
+main {
+  max-width: 1100px;
+  margin: auto;
+  padding: 35px 20px;
+}
+
+.welcome {
+  margin-bottom: 30px;
+}
+
+.welcome h1 {
+  font-size: 32px;
+  margin-bottom: 10px;
+}
+
+.welcome p {
+  color: #9eada2;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+  margin-bottom: 30px;
+}
+
+.stat, .panel {
+  background: #19231c;
+  border: 1px solid #2b3b30;
+  border-radius: 13px;
+  padding: 22px;
+}
+
+.stat p {
+  color: #9eada2;
+  font-size: 13px;
+}
+
+.stat h2 {
+  margin-top: 12px;
+  color: #70df91;
+  font-size: 27px;
+}
+
+.panel {
+  margin-bottom: 22px;
+}
+
+.panel h2 {
+  margin-bottom: 12px;
+}
+
+.panel p {
+  color: #a9b6ac;
+  line-height: 1.6;
+}
+
+textarea {
+  width: 100%;
+  height: 130px;
+  margin-top: 15px;
+  background: #101713;
+  border: 1px solid #35473a;
+  border-radius: 8px;
+  padding: 13px;
+  color: white;
+  resize: vertical;
+}
+
+button {
+  background: #70df91;
+  color: #102016;
+  border: none;
+  border-radius: 8px;
+  padding: 13px 20px;
+  font-weight: bold;
+  cursor: pointer;
+  margin-top: 15px;
+}
+
+button:hover {
+  background: #91efa9;
+}
+
+input[type=file] {
+  margin-top: 18px;
+  max-width: 100%;
+}
+
+#message {
+  margin-top: 12px;
+  color: #70df91;
+}
+
+footer {
+  text-align: center;
+  padding: 30px;
+  color: #718078;
+}
+
+@media(max-width:600px) {
+  .stats {
+    grid-template-columns: 1fr;
+  }
+
+  nav a {
+    margin-left: 8px;
+    font-size: 12px;
+  }
+
+  .welcome h1 {
+    font-size: 27px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">♟ Chess IQ</div>
+  <nav>
+    <a href="#">Home</a>
+    <a href="#analyzer">Analyzer</a>
+    <a href="#coach">AI Coach</a>
+  </nav>
+</header>
+
+<main>
+
+  <section class="welcome">
+    <h1>Welcome to Chess IQ</h1>
+    <p>Analyze your games. Find your mistakes. Become a better player.</p>
+  </section>
+
+  <section class="stats">
+    <div class="stat">
+      <p>Games analyzed</p>
+      <h2>0</h2>
+    </div>
+
+    <div class="stat">
+      <p>Average accuracy</p>
+      <h2>--%</h2>
+    </div>
+
+    <div class="stat">
+      <p>Current rating</p>
+      <h2>--</h2>
+    </div>
+  </section>
+
+  <section class="panel" id="analyzer">
+    <h2>Game Analyzer</h2>
+    <p>Upload a PGN file from your chess games to get started.</p>
+
+    <input type="file" id="pgnFile" accept=".pgn,.txt">
+
+    <p style="margin-top:15px">Or paste your PGN below</p>
+
+    <textarea id="pgnText" placeholder="Paste your chess game PGN here..."></textarea>
+
+    <button onclick="analyze()">Analyze Game</button>
+
+    <p id="message"></p>
+  </section>
+
+  <section class="panel" id="coach">
+    <h2>Chess Coach</h2>
+    <p>Your personal chess improvement assistant.</p>
+    <p style="margin-top:10px">
+      Soon you'll get explanations of mistakes, better moves,
+      tactical opportunities and personalized tips.
+    </p>
+  </section>
+
+</main>
+
+<footer>
+  Chess IQ · Play smarter. Improve faster.
+</footer>
+
+<script>
+function analyze() {
+  const file = document.getElementById("pgnFile").files[0];
+  const text = document.getElementById("pgnText").value;
+
+  if (!file && !text.trim()) {
+    document.getElementById("message").textContent =
+      "Please upload a PGN file or paste a game first.";
+    return;
+  }
+
+  document.getElementById("message").textContent =
+    "Game received! Chess analysis engine coming next.";
+}
+</script>
+
+</body>
+</html>

@@ -3,156 +3,71 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Chess IQ</title>
 
 <style>
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
-
+* {box-sizing:border-box;margin:0;padding:0}
 body {
-  background: #101713;
-  color: #f1f5f2;
-  font-family: Arial, sans-serif;
+  background:#101713;color:#f1f5f2;
+  font-family:Arial,sans-serif;
 }
-
 header {
-  padding: 22px;
-  border-bottom: 1px solid #29372e;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
+  padding:20px;
+  border-bottom:1px solid #29372e;
+  display:flex;justify-content:space-between;
+  align-items:center;
 }
-
-.logo {
-  font-size: 25px;
-  font-weight: bold;
-  color: #70df91;
-}
-
-nav a {
-  color: #b7c5bb;
-  text-decoration: none;
-  margin-left: 18px;
-  font-size: 14px;
-}
-
-main {
-  max-width: 1100px;
-  margin: auto;
-  padding: 35px 20px;
-}
-
-.welcome {
-  margin-bottom: 30px;
-}
-
-.welcome h1 {
-  font-size: 32px;
-  margin-bottom: 10px;
-}
-
-.welcome p {
-  color: #9eada2;
-}
-
+.logo {font-size:24px;font-weight:bold;color:#70df91}
+nav a {color:#b7c5bb;text-decoration:none;margin-left:15px}
+main {max-width:1100px;margin:auto;padding:30px 18px}
+.welcome {margin-bottom:25px}
+.welcome p {color:#9eada2;margin-top:8px}
 .stats {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 15px;
-  margin-bottom: 30px;
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:12px;margin-bottom:22px;
 }
-
-.stat, .panel {
-  background: #19231c;
-  border: 1px solid #2b3b30;
-  border-radius: 13px;
-  padding: 22px;
+.stat,.panel {
+  background:#19231c;border:1px solid #2b3b30;
+  border-radius:13px;padding:20px;margin-bottom:18px;
 }
-
-.stat p {
-  color: #9eada2;
-  font-size: 13px;
-}
-
-.stat h2 {
-  margin-top: 12px;
-  color: #70df91;
-  font-size: 27px;
-}
-
-.panel {
-  margin-bottom: 22px;
-}
-
-.panel h2 {
-  margin-bottom: 12px;
-}
-
-.panel p {
-  color: #a9b6ac;
-  line-height: 1.6;
-}
-
+.stat p {color:#9eada2;font-size:13px}
+.stat h2 {color:#70df91;margin-top:10px}
+h2 {margin-bottom:12px}
+p {line-height:1.5}
+.muted {color:#9eada2}
 textarea {
-  width: 100%;
-  height: 130px;
-  margin-top: 15px;
-  background: #101713;
-  border: 1px solid #35473a;
-  border-radius: 8px;
-  padding: 13px;
-  color: white;
-  resize: vertical;
+  width:100%;height:140px;margin-top:12px;
+  background:#101713;border:1px solid #35473a;
+  border-radius:8px;padding:12px;color:white;
 }
-
 button {
-  background: #70df91;
-  color: #102016;
-  border: none;
-  border-radius: 8px;
-  padding: 13px 20px;
-  font-weight: bold;
-  cursor: pointer;
-  margin-top: 15px;
+  background:#70df91;color:#102016;border:0;
+  border-radius:8px;padding:12px 18px;
+  font-weight:bold;cursor:pointer;margin-top:12px;
 }
-
-button:hover {
-  background: #91efa9;
+button:disabled {opacity:.4;cursor:not-allowed}
+input {margin-top:15px;max-width:100%}
+#message {margin-top:15px;color:#70df91}
+#results {display:none}
+.result {
+  background:#101713;border:1px solid #35473a;
+  padding:14px;border-radius:9px;margin-top:10px;
 }
-
-input[type=file] {
-  margin-top: 18px;
-  max-width: 100%;
-}
-
-#message {
-  margin-top: 12px;
-  color: #70df91;
-}
-
-footer {
-  text-align: center;
-  padding: 30px;
-  color: #718078;
-}
-
+.result strong {color:#70df91}
+table {width:100%;border-collapse:collapse;margin-top:12px}
+th,td {padding:12px 8px;text-align:left;border-bottom:1px solid #35473a}
+th {color:#70df91}
+td {font-size:14px}
+.table-wrap {overflow-x:auto}
+.good {color:#70df91}
+.bad {color:#ff7979}
+.warning {color:#f5c66b}
+footer {text-align:center;color:#718078;padding:25px}
 @media(max-width:600px) {
-  .stats {
-    grid-template-columns: 1fr;
-  }
-
-  nav a {
-    margin-left: 8px;
-    font-size: 12px;
-  }
-
-  .welcome h1 {
-    font-size: 27px;
-  }
+ .stats {grid-template-columns:1fr}
+ nav a {font-size:12px;margin-left:7px}
+ header {padding:15px}
 }
 </style>
 </head>
@@ -164,77 +79,379 @@ footer {
   <nav>
     <a href="#">Home</a>
     <a href="#analyzer">Analyzer</a>
-    <a href="#coach">AI Coach</a>
+    <a href="#coach">Coach</a>
   </nav>
 </header>
 
 <main>
 
-  <section class="welcome">
-    <h1>Welcome to Chess IQ</h1>
-    <p>Analyze your games. Find your mistakes. Become a better player.</p>
-  </section>
+<section class="welcome">
+  <h1>Welcome to Chess IQ</h1>
+  <p>Analyze your games. Find your mistakes. Become a better player.</p>
+</section>
 
-  <section class="stats">
-    <div class="stat">
-      <p>Games analyzed</p>
-      <h2>0</h2>
-    </div>
+<section class="stats">
+  <div class="stat">
+    <p>Games analyzed</p>
+    <h2 id="games">0</h2>
+  </div>
+  <div class="stat">
+    <p>Last game accuracy estimate</p>
+    <h2 id="accuracy">--%</h2>
+  </div>
+  <div class="stat">
+    <p>Moves reviewed</p>
+    <h2 id="moves">0</h2>
+  </div>
+</section>
 
-    <div class="stat">
-      <p>Average accuracy</p>
-      <h2>--%</h2>
-    </div>
+<section class="panel" id="analyzer">
+  <h2>Game Analyzer</h2>
+  <p class="muted">Upload a PGN or paste your chess game below.</p>
 
-    <div class="stat">
-      <p>Current rating</p>
-      <h2>--</h2>
-    </div>
-  </section>
+  <input type="file" id="pgnFile" accept=".pgn,.txt">
 
-  <section class="panel" id="analyzer">
-    <h2>Game Analyzer</h2>
-    <p>Upload a PGN file from your chess games to get started.</p>
+  <textarea id="pgnText"
+    placeholder="Paste your PGN game here..."></textarea>
 
-    <input type="file" id="pgnFile" accept=".pgn,.txt">
+  <button id="analyzeBtn" onclick="analyzeGame()">
+    Analyze Game
+  </button>
 
-    <p style="margin-top:15px">Or paste your PGN below</p>
+  <p id="message">Engine: Stockfish 19</p>
+</section>
 
-    <textarea id="pgnText" placeholder="Paste your chess game PGN here..."></textarea>
+<section class="panel" id="results">
+  <h2>Game Results</h2>
+  <p id="summary"></p>
 
-    <button onclick="analyze()">Analyze Game</button>
+  <div id="tips"></div>
 
-    <p id="message"></p>
-  </section>
+  <h2 style="margin-top:25px">Move by Move Analysis</h2>
 
-  <section class="panel" id="coach">
-    <h2>Chess Coach</h2>
-    <p>Your personal chess improvement assistant.</p>
-    <p style="margin-top:10px">
-      Soon you'll get explanations of mistakes, better moves,
-      tactical opportunities and personalized tips.
-    </p>
-  </section>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Move</th>
+          <th>Your move</th>
+          <th>Rating</th>
+          <th>Best move</th>
+          <th>Eval</th>
+        </tr>
+      </thead>
+      <tbody id="moveRows"></tbody>
+    </table>
+  </div>
+</section>
+
+<section class="panel" id="coach">
+  <h2>Chess Coach</h2>
+  <p class="muted">
+    Your personal chess improvement assistant.
+    Analyze your games to discover mistakes and improve.
+  </p>
+  <div id="coachTips"></div>
+</section>
 
 </main>
 
 <footer>
-  Chess IQ · Play smarter. Improve faster.
+  Chess IQ · Powered by Stockfish 19
 </footer>
 
-<script>
-function analyze() {
-  const file = document.getElementById("pgnFile").files[0];
-  const text = document.getElementById("pgnText").value;
+<script type="module">
+import { Chess } from
+"https://cdn.jsdelivr.net/npm/chess.js@1.4.0/+esm";
 
-  if (!file && !text.trim()) {
-    document.getElementById("message").textContent =
-      "Please upload a PGN file or paste a game first.";
+let engine;
+let ready = false;
+let currentSearch = null;
+let gameCount = 0;
+
+const $ = id => document.getElementById(id);
+
+function setMessage(message) {
+  $("message").textContent = message;
+}
+
+function startEngine() {
+  return new Promise((resolve,reject) => {
+    try {
+      engine = new Worker(
+        "./stockfish-19-lite-single.js"
+      );
+
+      engine.onmessage = event => {
+        const line = String(event.data);
+
+        if(line === "uciok") {
+          engine.postMessage("isready");
+        }
+
+        if(line === "readyok") {
+          ready = true;
+          resolve();
+        }
+
+        if(currentSearch) {
+          const score = line.match(
+            /score (cp|mate) (-?\d+)/
+          );
+
+          if(score) {
+            currentSearch.score =
+              score[1] === "cp"
+                ? Number(score[2])
+                : Number(score[2]) > 0 ? 10000 : -10000;
+          }
+
+          const best = line.match(/bestmove (\S+)/);
+
+          if(best) {
+            const search = currentSearch;
+            currentSearch = null;
+
+            search.resolve({
+              bestmove: best[1],
+              score: search.score ?? 0
+            });
+          }
+        }
+      };
+
+      engine.onerror = () => {
+        reject(new Error("Could not load Stockfish. Check your engine files."));
+      };
+
+      engine.postMessage("uci");
+    } catch(error) {
+      reject(error);
+    }
+  });
+}
+
+function searchPosition(fen) {
+  return new Promise((resolve,reject) => {
+    currentSearch = {
+      resolve,
+      score:null
+    };
+
+    engine.postMessage("position fen " + fen);
+    engine.postMessage("go depth 10");
+  });
+}
+
+function whiteScore(result,fen) {
+  const turn = fen.split(" ")[1];
+  return turn === "w" ? result.score : -result.score;
+}
+
+function formatEval(score) {
+  if(Math.abs(score) >= 10000) {
+    return score > 0 ? "+M" : "-M";
+  }
+  return (score >= 0 ? "+" : "") +
+    (score / 100).toFixed(2);
+}
+
+function classify(loss,played,best) {
+  if(played === best) return "Best";
+  if(loss < 20) return "Good";
+  if(loss < 50) return "Inaccuracy";
+  if(loss < 100) return "Mistake";
+  return "Blunder";
+}
+
+function bestSan(fen,uci) {
+  if(!uci || uci === "0000") return "None";
+
+  const temp = new Chess(fen);
+
+  try {
+    const move = temp.move({
+      from:uci.slice(0,2),
+      to:uci.slice(2,4),
+      promotion:uci[4] || "q"
+    });
+
+    return move ? move.san : uci;
+  } catch {
+    return uci;
+  }
+}
+
+$("pgnFile").addEventListener("change",async event => {
+  const file = event.target.files[0];
+  if(file) $("pgnText").value = await file.text();
+});
+
+window.analyzeGame = async function() {
+  const pgn = $("pgnText").value.trim();
+
+  if(!pgn) {
+    setMessage("Please enter a PGN game first.");
     return;
   }
 
-  document.getElementById("message").textContent =
-    "Game received! Chess analysis engine coming next.";
+  $("analyzeBtn").disabled = true;
+  $("results").style.display = "none";
+
+  try {
+    setMessage("Loading Stockfish 19...");
+
+    if(!ready) await startEngine();
+
+    const game = new Chess();
+    game.loadPgn(pgn);
+
+    const history = game.history({verbose:true});
+
+    if(!history.length) {
+      throw new Error("No moves found in this PGN.");
+    }
+
+    if(history.length > 160) {
+      throw new Error("Please use a game with 160 moves or fewer for now.");
+    }
+
+    const replay = new Chess();
+    const rows = [];
+    let mistakes = 0;
+    let totalLoss = 0;
+
+    for(let i=0;i<history.length;i++) {
+      const move = history[i];
+      const before = replay.fen();
+
+      setMessage(
+        "Analyzing move " + (i+1) +
+        " of " + history.length +
+        " · Stockfish 19"
+      );
+
+      const beforeResult = await searchPosition(before);
+      const best = beforeResult.bestmove;
+      const bestMove = bestSan(before,best);
+
+      replay.move(move);
+      const after = replay.fen();
+
+      const afterResult = await searchPosition(after);
+
+      const beforeWhite = whiteScore(beforeResult,before);
+      const afterWhite = whiteScore(afterResult,after);
+
+      const loss = Math.max(0,
+        move.color === "w"
+          ? beforeWhite-afterWhite
+          : afterWhite-beforeWhite
+      );
+
+      const rating = classify(
+        loss,
+        move.from+move.to+(move.promotion || ""),
+        best
+      );
+
+      if(["Blunder","Mistake","Inaccuracy"].includes(rating)) {
+        mistakes++;
+      }
+
+      totalLoss += loss;
+
+      rows.push({
+        number:Math.floor(i/2)+1,
+        color:move.color === "w" ? "White" : "Black",
+        san:move.san,
+        rating,
+        bestMove,
+        eval:formatEval(afterWhite),
+        loss
+      });
+    }
+
+    displayResults(rows,mistakes,totalLoss);
+    gameCount++;
+
+    $("games").textContent = gameCount;
+    $("moves").textContent = rows.length;
+
+    const estimate = Math.max(0,Math.min(
+      100,Math.round(100-totalLoss/rows.length/4)
+    ));
+
+    $("accuracy").textContent = estimate + "%";
+
+    setMessage("Analysis complete!");
+  } catch(error) {
+    setMessage("Error: " + error.message);
+  } finally {
+    $("analyzeBtn").disabled = false;
+  }
+};
+
+function displayResults(rows,mistakes,totalLoss) {
+  $("results").style.display = "block";
+
+  $("summary").textContent =
+    rows.length + " half-moves analyzed · " +
+    mistakes + " moves need review.";
+
+  $("moveRows").innerHTML = "";
+
+  rows.forEach(move => {
+    const tr = document.createElement("tr");
+
+    const color = ["Blunder","Mistake"].includes(move.rating)
+      ? "bad"
+      : move.rating === "Inaccuracy"
+      ? "warning" : "good";
+
+    [
+      move.number + (move.color === "White" ? "." : "..."),
+      move.color + " · " + move.san,
+      move.rating,
+      move.bestMove,
+      move.eval
+    ].forEach((value,index) => {
+      const td = document.createElement("td");
+      td.textContent = value;
+      if(index === 2) td.className = color;
+      tr.appendChild(td);
+    });
+
+    $("moveRows").appendChild(tr);
+  });
+
+  const badMoves = rows.filter(m =>
+    ["Blunder","Mistake","Inaccuracy"].includes(m.rating)
+  );
+
+  $("tips").innerHTML = "";
+  $("coachTips").innerHTML = "";
+
+  if(badMoves.length === 0) {
+    addTip("Great job! No major mistakes were detected.");
+  } else {
+    badMoves.forEach(move => {
+      addTip(
+        "Move " + move.number +
+        ": You played " + move.san +
+        ". Stockfish preferred " + move.bestMove +
+        ". Review this position and look for the reason."
+      );
+    });
+  }
+}
+
+function addTip(message) {
+  const div = document.createElement("div");
+  div.className = "result";
+  div.textContent = message;
+  $("tips").appendChild(div);
+  $("coachTips").appendChild(div.cloneNode(true));
 }
 </script>
 
